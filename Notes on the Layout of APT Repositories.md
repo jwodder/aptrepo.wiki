@@ -6,34 +6,30 @@ sources (and sometimes multiple meanings within the same source!).  This
 project has decided to use the following terminology for describing APT
 repositories:
 
-archive
-:   The top level of a repository, also known as the "URI," identified by a
-    URI.  This is the first field in a `sources.list` line after the options.
+- **archive** — The top level of a repository, also known as the "URI,"
+  identified by a URI.  This is the first field in a `sources.list` line after
+  the options.
 
-component
-:   The third level of a repository, also known as the "section" or "area."
-    This is the third and subsequent fields in a `sources.list` line after the
-    options.  Common component names include "main", "contrib", "non-free",
-    "universe", "multiverse", and "restricted".
+- **component** — The third level of a repository, also known as the "section"
+  or "area." This is the third and subsequent fields in a `sources.list` line
+  after the options.  Common component names include "main", "contrib",
+  "non-free", "universe", "multiverse", and "restricted".
 
 <!-- Mention the criteria by which components are normally split up -->
 
-flat repository
-:   A repository with only two levels (archive and suite).  Flat repositories
-    are indicated in `sources.list` by omitting the list of components and
-    ending the suite name with a slash.
+- **flat repository** — A repository with only two levels (archive and suite).
+  Flat repositories are indicated in `sources.list` by omitting the list of
+  components and ending the suite name with a slash.
 
-standard repository
-:   A normal non-flat repository with three levels (archive, suite, and
-    component)
+- **standard repository** — A normal non-flat repository with three levels
+  (archive, suite, and component)
 
-suite
-:   The second level of a repository, also known as the "distribution" (or
-    "release"?).  This is the second field in a `sources.list` line after the
-    options.  Suites are typically named after the codename or archive/suite
-    name of the OS release that they correspond to (e.g., "stable", "jessie",
-    or "xenial"), possibly with "-updates", "-backports", or "-security"
-    appended.
+- **suite** — The second level of a repository, also known as the
+  "distribution" (or "release"?).  This is the second field in a `sources.list`
+  line after the options.  Suites are typically named after the codename or
+  archive/suite name of the OS release that they correspond to (e.g., "stable",
+  "jessie", or "xenial"), possibly with "-updates", "-backports", or
+  "-security" appended.
 
 <!-- Mention the criteria by which suites are normally split up? -->
 
