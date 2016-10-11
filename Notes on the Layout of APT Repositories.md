@@ -38,6 +38,8 @@ repositories:
 base archive?
 base archive URI?
 
+index file — Does this include Packages and Sources files?
+
 package source
 source
 :
@@ -51,7 +53,12 @@ repository
 Layout of a Standard Repository
 ===============================
 
-<!-- Add notes on file compression, i18n/Index, and placement of Contents -->
+<!-- Add notes on:
+* file compression
+* index file contents
+* placement of Contents
+* acquiring by hash
+-->
 
 - `$ARCHIVE/`
     - `dists/`
@@ -99,15 +106,28 @@ Layout of a Standard Repository
 
                 - `i18n/`
                     - `Index` — lists SHA1s of files in this directory
-                        - Newer repositories also list their `Translation-*`
-                          files in the suite's `Release` file, making `Index`
-                          files redundant (and some repositories thus no longer
-                          have them)
+                        - Not present in all APT versions; see below
                     - `Translation-$LANG.bz2` — descriptions in $LANG
                         - The Debian Wiki says that these are only to be
                           compressed with Bzip2, but some major sources
                           (including PPAs and the official Xenial repo)
                           compress them with Gzip and XZ instead.
+
+Version Differences
+-------------------
+
+<!-- InRelease -->
+<!-- Contents location -->
+<!-- Acquire-by-hash -->
+
+- Instead of listing `Translation-$LANG.bz2` files in a separate `i18n/Index`
+  file, newer versions <!-- Which ones? --> of APT list them in the suite's
+  `Release` file.  Some repositories thus no longer include `i18n/Index` files,
+  while others list `Translation-$LANG.bz2` files in both locations for maximum
+  compatibility.
+    - All `i18n/Index` files that I have encountered contain only SHA1 hashes,
+      while `Release` files that list translation files contain hashes in other
+      algorithms as well.
 
 
 Layout of a Flat Repository
