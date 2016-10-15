@@ -7,26 +7,39 @@ project has decided to use the following terminology for describing APT
 repositories:
 
 - **archive** — The top level of a repository, also known as the "URI,"
-  identified by a URI.  This is the first field in a `sources.list` line after
+  identified by a URI.  This is the first field in a `sources.list` entry after
   the options.
 
 - **component** — The third level of a repository, also known as the "section"
-  or "area." This is the third and subsequent fields in a `sources.list` line
+  or "area." This is the third and following fields in a `sources.list` entry
   after the options.  Common component names include "main", "contrib",
   "non-free", "universe", "multiverse", and "restricted".
 
 <!-- Mention the criteria by which components are normally split up -->
 
 - **flat repository** — A repository with only two levels (archive and suite).
-  Flat repositories are indicated in `sources.list` by omitting the list of
-  components and ending the suite name with a slash.
+  Flat repositories are identified as such in `sources.list` entries by ending
+  the suite name with a slash and omitting the list of components.
+
+- **package source** or **source** — A repository (able to be) represented by a
+  valid `sources.list` entry, i.e., an archive+suite+component triple (for
+  standard repositories) or archive+suite pair (for flat repositories).  Not to
+  be confused with "source package."
+
+- **repository** — An organized collection of Debian packages, installer
+  packages, and/or source packages available for download & installation by
+  APT.  Exactly what "level" of the repository structure this term is meant to
+  refer to (Everything under a single archive URI?  Everything under a minimum
+  `sources.list` entry, i.e., archive+suite+component for standard repositories
+  or archive+suite for flat repositories?) is unclear elsewhere and will be
+  similarly (and deliberately) vague here.
 
 - **standard repository** — A normal non-flat repository with three levels
   (archive, suite, and component)
 
 - **suite** — The second level of a repository, also known as the
   "distribution" (or "release"?).  This is the second field in a `sources.list`
-  line after the options.  Suites are typically named after the codename or
+  entry after the options.  Suites are typically named after the codename or
   archive/suite name of the OS release that they correspond to (e.g., "stable",
   "jessie", or "xenial"), possibly with "-updates", "-backports", or
   "-security" appended.
@@ -34,19 +47,10 @@ repositories:
 <!-- Mention the criteria by which suites are normally split up? -->
 
 <!-- TO ADD:
-
 base archive?
 base archive URI?
 
 index file — Does this include Packages and Sources files?
-
-package source
-source
-:
-    Not to be confused with "source package"
-
-repository
-
 -->
 
 
@@ -57,7 +61,9 @@ Layout of a Standard Repository
 * file compression
 * index file contents
 * placement of Contents
+* contents of Contents
 * acquiring by hash
+* Release files in binary-$ARCH/ and sources/ directories
 -->
 
 - `$ARCHIVE/`
@@ -66,9 +72,6 @@ Layout of a Standard Repository
 
             - `Release` — lists index files (relative to Release's location)
               and their hashes
-                - Sometimes (for newer Debian versions?) this includes
-                  individual Translation files, sometimes (for older Ubuntu
-                  versions?) it doesn't
             - `Release.gpg` — detached PGP signature for the `Release` file
               signed by a key trusted by APT
             - `InRelease` — a newer alternative to `Release` and `Release.gpg`
@@ -77,7 +80,7 @@ Layout of a Standard Repository
             - `$COMPONENT/`
 
                 - `Contents-$SARCH.gz` — lists which files are found in which
-                                         packages
+                  packages
                     - `$SARCH` may be either an architecture name or "`source`"
                     - Older repositories place this directly under `$SUITE/`
                       instead
