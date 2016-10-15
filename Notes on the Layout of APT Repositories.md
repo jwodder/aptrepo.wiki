@@ -27,12 +27,10 @@ repositories:
   be confused with "source package."
 
 - **repository** — An organized collection of Debian packages, installer
-  packages, and/or source packages available for download & installation by
-  APT.  Exactly what "level" of the repository structure this term is meant to
-  refer to (Everything under a single archive URI?  Everything under a minimum
-  `sources.list` entry, i.e., archive+suite+component for standard repositories
-  or archive+suite for flat repositories?) is unclear elsewhere and will be
-  similarly (and deliberately) vague here.
+  packages, and/or source packages available for download & installation by APT
+    - Exactly what "level" of the repository structure this term is meant to
+      refer to (Archive?  Package source?) is unclear elsewhere and will be
+      similarly (and deliberately) vague here.
 
 - **standard repository** — A normal non-flat repository with three levels
   (archive, suite, and component)
