@@ -21,10 +21,11 @@ repositories:
   Flat repositories are identified as such in `sources.list` entries by ending
   the suite name with a slash and omitting the list of components.
 
-- **package source** or **source** — A repository (able to be) represented by a
-  valid `sources.list` entry, i.e., an archive+suite+component triple (for
-  standard repositories) or archive+suite pair (for flat repositories).  Not to
-  be confused with "source package."
+- **package source** or **source** — A repository represented or able to be
+  represented by a valid `sources.list` entry, i.e., an archive+suite+component
+  triple (for standard repositories) or archive+suite pair (for flat
+  repositories).  Not to be confused with "source package" (a type of Debian
+  package).
 
 - **repository** — An organized collection of Debian packages, installer
   packages, and/or source packages available for download & installation by APT
@@ -49,6 +50,9 @@ base archive?
 base archive URI?
 
 index file — Does this include Packages and Sources files?
+
+distribution/distro?
+release?
 -->
 
 
@@ -62,6 +66,7 @@ Layout of a Standard Repository
 * contents of Contents
 * acquiring by hash
 * Release files in binary-$ARCH/ and sources/ directories
+* changelogs?
 -->
 
 - `$ARCHIVE/`
@@ -120,6 +125,7 @@ Version Differences
 <!-- InRelease -->
 <!-- Contents location -->
 <!-- Acquire-by-hash -->
+<!-- No-Support-for-Architecture-all -->
 
 - Instead of listing `Translation-$LANG.bz2` files in a separate `i18n/Index`
   file, newer versions <!-- Which ones? --> of APT list them in the suite's
@@ -134,13 +140,18 @@ Version Differences
 Layout of a Flat Repository
 ===========================
 
-- `$ARCHIVE/`
-    - `$SUITE/`
-        - `Release`
-        - `Release.gpg`
-        - `InRelease`
-        - `Packages`
-        - `Sources`
+Flat repositories are not divided up into components, and their packages are
+not divided up by architecture.  Instead, all of the packages in a flat
+repository are listed together in a single `Packages` file, and likewise for
+the source packages.
+
+    $ARCHIVE/
+    └── $SUITE/
+        ├── Release
+        ├── Release.gpg
+        ├── InRelease
+        ├── Packages
+        └── Sources
 
 Flat repositories do not support `Contents` files.  A note in the Debian Wiki
 states that there is support for translation files in flat repositories but
@@ -166,3 +177,5 @@ References and Further Reading
 - [`sources.list(5)`](http://manpages.ubuntu.com/manpages/xenial/en/man5/sources.list.5.html)
 
 <!-- https://www.debian.org/doc/manuals/debian-handbook/apt.en.html -->
+
+<!-- Links at the bottom of https://wiki.debian.org/DebianRepository ? -->
