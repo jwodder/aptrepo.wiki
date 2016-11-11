@@ -49,10 +49,12 @@ repositories:
 base archive?
 base archive URI?
 
-index file — Does this include Packages and Sources files?
+index file? (includes Packages and Sources files)
 
 distribution/distro?
 release?
+codename?
+archive/suite name?
 -->
 
 
@@ -122,7 +124,7 @@ Layout of a Standard Repository
 Version Differences
 -------------------
 
-<!-- InRelease -->
+<!-- Release vs. InRelease -->
 <!-- Contents location -->
 <!-- Acquire-by-hash -->
 <!-- No-Support-for-Architecture-all -->
@@ -156,6 +158,72 @@ the source packages.
 Flat repositories do not support `Contents` files.  A note in the Debian Wiki
 states that there is support for translation files in flat repositories but
 does not elaborate.
+
+
+Files
+=====
+
+`Release` and `InRelease`
+-------------------------
+Every suite contains at its root a PGP-signed `Release` and/or `InRelease` file
+listing the names, sizes, and hashes of the other files in the suite.  The two
+file types differ in how their PGP signatures are stored: the older `Release`
+files are accompanied by a detached signature file named `Release.gpg`, while
+the newer `InRelease` files combine the content and signature into a single
+cleartext signature file.  The public key(s) used to sign a repository's
+Release files must be imported into a user's APT instance (usually using
+`apt-key(1)`) in order for APT to download packages from the repository.
+
+<!-- Are Release.gpg files required to be ASCII-armored? -->
+
+The contents of a `Release` or `InRelease` file take the form of a
+single-paragraph Debian control file; recognized fields include:
+
+- `Acquire-By-Hash`
+
+- `Architectures`
+
+- `ButAutomaticUpgrades`
+
+- `Codename`
+
+- `Components`
+
+- `Date` — the date & time in UTC at which the `Release`/`InRelease` file was
+  created, using the same format as the `Date` field in `.changes` files.  A
+  valid value for this field can be generated with the command `date -R -u`.
+
+- `Description`
+
+- `Label`
+
+- `MD5Sum`, `SHA1`, `SHA256`, etc.
+
+- `No-Support-for-Architecture-all`
+
+- `NotAutomatic`
+
+- `Origin`
+
+- `Signed-By`
+
+- `Suite`
+
+- `Valid-Until` — the date & time in UTC at which the `Release`/`InRelease`
+  file should be considered "expired" by APT clients, using the same format as
+  the `Date` field in `.changes` files.  A valid value for this field can be
+  generated with the command `date -R -u`.
+
+- `Version`
+
+
+<!--
+Packages
+Sources
+Contents
+i18n/Index ?
+Translation-$LANG
+-->
 
 
 References and Further Reading
