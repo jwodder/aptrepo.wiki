@@ -11,26 +11,27 @@ Layout of a Standard Repository
 * changelogs?
 -->
 
-
-    $ARCHIVE/
-    └── dists/
-        └── $SUITE/
-            ├── <a href="Files#release-and-inrelease">Release</a> — list of files and their hashes
-            ├── <a href="Files#release-and-inrelease">Release.gpg</a> — detached PGP signature for Release
-            ├── <a href="Files#release-and-inrelease">InRelease</a> — cleartext signature replacement for Release and Release.gpg
-            └── $COMPONENT/
-                ├── <a href="Files#contents-sarch">Contents-$SARCH.gz</a> — lists which files are found in which packages
-                ├── <a href="Files#contents-sarch">Contents-udeb-$SARCH.gz</a>
-                ├── binary-$ARCH/
-                │   └── <a href="Files#packages">Packages</a> — index of available .deb packages for $ARCH
-                ├── source/
-                │   └── <a href="Files#sources">Sources</a> — index of available source packages
-                ├── debian-installer/ — Debian packages for the installer ("udebs")
-                │   └── binary-$ARCH/
-                │       └── Packages
-                └── i18n/
-                    ├── <a href="Files#i18n-index">Index</a>
-                    └── <a href="Files#translation-lang">Translation-$LANG.bz2</a> — package descriptions in different languages
+<pre>
+$ARCHIVE/
+└── dists/
+    └── $SUITE/
+        ├── <a href="Files#release-and-inrelease">Release</a> — list of files and their hashes
+        ├── <a href="Files#release-and-inrelease">Release.gpg</a> — detached PGP signature for Release
+        ├── <a href="Files#release-and-inrelease">InRelease</a> — cleartext signature replacement for Release and Release.gpg
+        └── $COMPONENT/
+            ├── <a href="Files#contents-sarch">Contents-$SARCH.gz</a> — lists which files are found in which packages
+            ├── <a href="Files#contents-sarch">Contents-udeb-$SARCH.gz</a>
+            ├── binary-$ARCH/
+            │   └── <a href="Files#packages">Packages</a> — index of available .deb packages for $ARCH
+            ├── source/
+            │   └── <a href="Files#sources">Sources</a> — index of available source packages
+            ├── debian-installer/ — Debian packages for the installer ("udebs")
+            │   └── binary-$ARCH/
+            │       └── Packages
+            └── i18n/
+                ├── <a href="Files#i18n-index">Index</a>
+                └── <a href="Files#translation-lang">Translation-$LANG.bz2</a> — package descriptions in different languages
+</pre>
 
 
 Layout of a Flat Repository
