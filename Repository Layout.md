@@ -29,7 +29,7 @@ $ARCHIVE/
             │   └── binary-$ARCH/
             │       └── Packages
             └── i18n/
-                ├── <a href="Files#i18n-index">Index</a>
+                ├── <a href="Files#i18nindex">Index</a>
                 └── <a href="Files#translation-lang">Translation-$LANG.bz2</a> — package descriptions in different languages
 </pre>
 
