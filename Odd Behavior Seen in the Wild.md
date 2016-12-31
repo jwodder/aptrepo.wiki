@@ -1,5 +1,5 @@
 - It is possible for a component name to contain slashes, and even for the
-  leading path component of such a component name to be the same as the suite!
+  leading directory name of such a component to be the same as the suite!
   Example:
 
         deb http://packages.couchbase.com/ubuntu trusty trusty/main
