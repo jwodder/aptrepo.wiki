@@ -60,9 +60,9 @@ suite
     base archive?
     base archive URI?
 
-    index file? (includes Packages and Sources files)
+    index file (includes Packages and Sources files)
 
-    distribution/distro?
-    release?
-    codename?
+    distribution/distro
+    release
+    codename
     archive/suite name?

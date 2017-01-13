@@ -54,7 +54,9 @@ single-paragraph Debian control file; recognized fields include:
 
 - `Codename`
 
-- `Components`
+- `Components` — a space-separated list of the names of the suite's available
+  components.  This is usually omitted for flat repositories.
+<!-- TODO: Mention "May also be prefixed by parts of the path following the directory beneath dists" thing -->
 
 - `Date` — the date & time in UTC at which the `Release`/`InRelease` file was
   created, using the same format as the `Date` field in `.changes` files.  A
@@ -64,8 +66,22 @@ single-paragraph Debian control file; recognized fields include:
 
 - `Label`
 
-- `MD5Sum`, `SHA1`, `SHA256`, etc.
-<!-- list index files (relative to Release's location) and their hashes -->
+- `MD5Sum`, `SHA1`, `SHA256`, etc. — A list of the index files in the suite and
+  their hash digests.  The field value is a sequence of lines, each of which
+  contains the following space-separated subfields:
+
+    - The hash of the file using the algorithm given by the field name
+    - The size of the file in bytes
+    - The path to the file, relative to the directory in which the `Release`
+      file is located
+
+    The files listed include all `Packages`, `Sources`, `i18n/Index`,
+    `Translation-$LANG`, and `Contents-$SARCH` files (in whatever compressed
+    and/or uncompressed forms the server provides) in the suite.  Some
+    `Release` files include entries for uncompressed files even when the server
+    only provides them in compressed form.  Some `Release` files even include
+    entries for themselves, though they list a size of 0 and the hash of an
+    empty file.
 
 - `No-Support-for-Architecture-all`
 
@@ -84,6 +100,8 @@ single-paragraph Debian control file; recognized fields include:
 
 - `Version`
 
+
+<!-- TODO: Release files in binary-$ARCH/ and sources/ directories -->
 
 `Sources`
 =========
