@@ -75,13 +75,12 @@ single-paragraph Debian control file; recognized fields include:
     - The path to the file, relative to the directory in which the `Release`
       file is located
 
-    The files listed include all `Packages`, `Sources`, `i18n/Index`,
-    `Translation-$LANG`, and `Contents-$SARCH` files (in whatever compressed
-    and/or uncompressed forms the server provides) in the suite.  Some
-    `Release` files include entries for uncompressed files even when the server
-    only provides them in compressed form.  Some `Release` files even include
-    entries for themselves, though they list a size of 0 and the hash of an
-    empty file.
+  The files listed include all `Packages`, `Sources`, `i18n/Index`,
+  `Translation-$LANG`, and `Contents-$SARCH` files (in whatever compressed
+  and/or uncompressed forms the server provides) in the suite.  Some `Release`
+  files include entries for uncompressed files even when the server only
+  provides them in compressed form.  Some `Release` files even include entries
+  for themselves, though they list a size of 0 and the hash of an empty file.
 
 - `No-Support-for-Architecture-all`
 

@@ -2,7 +2,7 @@
   leading directory name of such a component to be the same as the suite!
   Example:
 
-        deb http://packages.couchbase.com/ubuntu trusty trusty/main
+      deb http://packages.couchbase.com/ubuntu trusty trusty/main
 
 - Just because a `Release` file lists an architecture and files specific to
   that architecture doesn't mean the server it's on actually provides those
