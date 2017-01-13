@@ -49,13 +49,15 @@ not divided up by architecture.  Instead, all of the packages in a flat
 repository are listed together in a single `Packages` file, and likewise for
 the source packages.
 
-    $ARCHIVE/
-    └── $SUITE/
-        ├── <a href="Files#release-and-inrelease">Release</a> — list of files and their hashes
-        ├── <a href="Files#release-and-inrelease">Release.gpg</a> — detached PGP signature for Release
-        ├── <a href="Files#release-and-inrelease">InRelease</a> — cleartext signature replacement for Release and Release.gpg
-        ├── <a href="Files#packages">Packages</a> — index of available .deb packages for $ARCH
-        └── <a href="Files#sources">Sources</a> — index of available source packages
+<pre>
+$ARCHIVE/
+└── $SUITE/
+    ├── <a href="Files#release-and-inrelease">Release</a> — list of files and their hashes
+    ├── <a href="Files#release-and-inrelease">Release.gpg</a> — detached PGP signature for Release
+    ├── <a href="Files#release-and-inrelease">InRelease</a> — cleartext signature replacement for Release and Release.gpg
+    ├── <a href="Files#packages">Packages</a> — index of available .deb packages for $ARCH
+    └── <a href="Files#sources">Sources</a> — index of available source packages
+</pre>
 
 Flat repositories do not support `Contents` files.  A note in the Debian Wiki
 states that there is support for translation files in flat repositories but
